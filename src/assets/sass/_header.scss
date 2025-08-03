@@ -1,0 +1,158 @@
+.header {
+    background-color: #A35900;
+    .navbar {
+
+        .nav-item {
+            cursor: pointer;
+        }
+
+        .nav-link {
+            color: white;
+            position: relative;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 24px;
+
+            &::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: -3px;
+                width: 0%;
+                height: 2px;
+                background: #FF8C00D9;
+                transition: width 0.3s ease-in-out;
+            }
+
+            &:hover::after {
+                width: 100%;
+            }
+        }
+
+        .nav-link:hover {
+            color: #FF8C00D9;
+        }
+
+        .navbar-brand {
+            img {
+                width: 185px;
+            }
+        }
+
+        .navbar-toggler {
+            border: 2px solid white;
+        }
+
+        .terefdas-btn {
+            background-color: #FF8C00;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 24px;
+        }
+
+        
+        .emekdas-btn {
+            background-color: #00BD3F;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+
+            i {
+                font-size: 14px;
+            }
+        }
+        .emekdas-btn,
+        .terefdas-btn {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .downloadbtn {
+            background-color: #00BD3F;
+            border-radius: 50%;
+            color: white;
+            font-size: 16px;
+            display: none;
+            padding: 8px 13px;
+        }
+
+        @media (max-width: 1200px) {
+
+            .emekdas-btn,
+            .terefdas-btn {
+                font-size: 14px;
+                font-weight: 500;
+
+                i {
+                    font-size: 12px;
+                }
+            }
+            .nav-link {
+                font-size: 14px;
+                font-weight: 400;
+            }
+            .navbar-brand {
+                img {
+                    width: 170px;
+                }
+            }
+        }
+
+        @media (max-width: 992px) {
+            .emekdas-btn,
+            .terefdas-btn {
+                display: none;
+            }
+            .downloadbtn {
+                display: block !important;
+            }
+        }
+    }
+    .button-box {
+  display: none;
+
+  .terefdas-btn {
+    background-color: #FF8C00;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .emekdas-btn {
+    background-color: #00BD3F;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+
+    i {
+      font-size: 14px;
+    }
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  @media (max-width: 992px) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    padding: 0 1rem; 
+    box-sizing: border-box;
+  }
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+
+    .btn {
+      width: 100%;
+    }
+  }
+}
+
+
+}

@@ -1,0 +1,148 @@
+.properties {
+    background-color: #FAFAFA;
+
+    img {
+        width: 95%;
+    }
+
+    h1 {
+        font-weight: 700;
+        font-size: 48px;
+        line-height: 140%;
+        letter-spacing: -1px;
+        color: #141F39;
+
+        span {
+            color: #FF8C00D9;
+        }
+    }
+
+    p {
+        color: #141F39;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 160%;
+        opacity: 70%;
+        letter-spacing: 0px;
+    }
+
+    hr {
+        color: #D4D4D8;
+        border: 1px solid gray;
+        width: 65%;
+    }
+
+    .ssl-box,
+    .secure-box {
+        h2 {
+            color: #141F39;
+            font-weight: 700;
+            font-size: 32px;
+            letter-spacing: -1px;
+            position: absolute;
+            bottom: -5px;
+        }
+
+        img {
+            width: 73px;
+            margin-left: -8px;
+        }
+    }
+
+    @media (max-width: 1200px) {
+ img {
+        width: 100%;
+    }
+
+    h1 {
+        font-weight: 600;
+        font-size: 41px;
+        line-height: 125%;
+    }
+
+    p {
+        font-size: 15px;
+        line-height: 150%;
+    }
+
+    hr {
+        width: 75%;
+    }
+
+    .ssl-box,
+    .secure-box {
+        h2 {
+            font-weight: 600;
+            font-size: 30px;
+        }
+
+        img {
+            width: 64px;
+            margin-left: -5px;
+        }
+    }
+    }
+
+    @media (max-width: 992px) {
+
+        img{
+            width: 85%;
+        }
+        .ssl-box,
+        .secure-box {
+            img {
+                margin-bottom: -5px;
+            }
+        }
+    }
+
+    @media (max-width: 768px) {
+        h1 {
+            font-weight: 600;
+            font-size: 37px;
+            line-height: 120%;
+        }
+
+        .ssl-box,
+        .secure-box {
+            h2 {
+                font-weight: 600;
+                font-size: 27px;
+            }
+        }
+    }
+
+    @media (max-width: 576px) {
+        h1 {
+            font-size: 27px;
+        }
+
+        .ssl-box,
+        .secure-box {
+            h2 {
+                font-weight: 600;
+                font-size: 19px;
+            }
+            img {
+                width: 47px;
+            }
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 150%;
+        }
+
+        hr {
+            width: 95%;
+        }
+        img{
+            width: 75%;
+        }
+    }
+    @media (min-width: 432px) {
+        h2 {
+            position: absolute !important;
+        }
+    }
+}

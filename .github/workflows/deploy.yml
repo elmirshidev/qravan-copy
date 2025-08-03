@@ -1,0 +1,66 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [development]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        run: docker build -t landing .
+
+      - name: Save Docker image as tarball
+        run: | 
+          docker save landing -o landing.tar
+          
+
+      - name: Verify files exist
+        run: |
+          ls -la ./landing.tar
+          ls -la ./docker-compose.yml
+          pwd  # Print working directory
+
+      - name: Change file permissions (critical for SCP)
+        run: |
+          chmod 644 ./landing.tar
+          chmod 644 ./docker-compose.yml
+
+      - name: Copy Docker image and docker-compose.yml to VPS
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "landing.tar,docker-compose.yml"  # Simplified syntax
+          target: ~/frontend-dev/
+          overwrite: true
+          strip_components: 0
+
+
+      - name: SSH to VPS and deploy with docker-compose
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -e  # Exit immediately if any command fails
+            cd ~/frontend-dev || exit 1
+            echo "Loading Docker image..."
+            docker load -i landing.tar || { echo "Docker load failed"; exit 1; }
+            echo "Stopping existing containers..."
+            docker compose down || echo "Warning: docker compose down failed (maybe no containers running?)"
+            echo "Starting new containers..."
+            docker compose up -d --force-recreate || { echo "docker compose failed"; exit 1; }
+            echo "Cleaning up..."
+            docker image prune -f
+            echo "Deployment successful!"

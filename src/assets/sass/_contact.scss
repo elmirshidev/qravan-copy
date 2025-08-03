@@ -1,0 +1,103 @@
+.contact {
+  background-color: #FAFAFA;
+  h1 {
+    font-family: "Plus", "Jakarta", "Sans";
+    font-weight: 700;
+    font-size: 45px;
+    line-height: 140%;
+    letter-spacing: -1px;
+    color: black;
+  }
+  input{
+    height: 45px;
+  }
+  input:focus,textarea:focus {
+    outline: none; 
+    border: 2px solid rgb(243, 189, 90); 
+    box-shadow: 0 0 5px rgb(243, 189, 90); 
+  }
+  .btn{
+    background-color: #FF8C00;
+    height: 48px;
+    color: white;
+    font-weight: 600;
+    font-size: 18px;
+  }
+  .btn:hover{
+    background-color: black;
+    transition: 0.3s;
+  }
+  label{
+    color: black;
+    font-size: 15.5px;
+    font-weight: 500;
+  }
+  small{
+    font-size: 13.5px;
+  }
+
+  @media screen and (max-width: 1200px) {
+    h1 {
+    font-weight: 600;
+    font-size: 42px;
+    line-height: 130%;
+  }
+  label{
+    font-size: 14px;
+    font-weight: 400;
+  }
+  input{
+    height: 36px;
+  }
+  textarea{
+    height: 77px;
+  }
+  .btn{
+    height: 46px;
+    font-weight: 500;
+    font-size: 17px;
+  }
+  }
+  @media screen and (max-width: 992px) {
+    .fullname-input {
+      display: flex;
+      gap: 10px;
+      padding-right: 10px;
+    }
+    img{
+      width:300px;
+    }
+    small{
+    font-size: 13px;
+  }
+  }
+  @media screen and (max-width: 576px) {
+    
+    h1 {
+    font-weight: 600;
+    font-size: 33px;
+    line-height: 120%;
+  }
+  label{
+    font-size: 13.5px;
+    font-weight: 400;
+  }
+  input{
+    height: 33px;
+  }
+  textarea{
+    height: 70px;
+  }
+  .btn{
+    height: 40px;
+    font-weight: 500;
+    font-size: 16px;
+  }
+  img{
+    width: 200px;
+  }
+  small{
+    font-size: 12px;
+  }
+  }
+}

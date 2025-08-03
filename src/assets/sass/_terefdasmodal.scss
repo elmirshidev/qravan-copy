@@ -1,0 +1,35 @@
+.terefdasmodal {
+    .modal-dialog {
+        width: 440px;
+
+        .modal-header {
+            border-bottom: 1px solid #FF8C00;
+
+            .modal-title {
+                color: #FF8C00;
+            }
+        }
+
+
+        @media screen and (max-width: 940px) {
+            width: 400px;
+        }
+
+        @media screen and (max-width: 576px) {
+            width: 96%;
+            height: 570px;
+
+            .modal-content {
+                height: 570px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+
+                .modal-body {
+                    flex: 1 1 auto;
+                    overflow-y: auto;
+                }
+            }
+        }
+    }
+}
